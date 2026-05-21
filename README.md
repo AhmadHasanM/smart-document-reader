@@ -401,7 +401,7 @@ The `samples/` directory contains test documents for pipeline development:
 | Service | URL |
 |---------|-----|
 | Worker API | `https://smart-document-reader.ahmadhasan151202.workers.dev` |
-| Frontend | Deployed to Cloudflare Pages or static host |
+| Frontend | `https://e0b9b17c.smart-document-reader-8gz.pages.dev`' |
 
 ## Author
 
