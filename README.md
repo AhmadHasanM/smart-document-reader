@@ -19,7 +19,7 @@ AI-powered document processing pipeline that extracts structured data from recei
 ```
 Upload → R2 → Queue → Validate → Preprocess → OCR → Extraction → Confidence → D1 → Review → Export
        ↑                          (Gemini → Tesseract)    (Gemini → Regex)              ↓
-       └──────────────────────────────────────────────────────────────────────────── CSV / JSON
+       └────────────────────────────────────────────────────────────────────────────   CSV
 ```
 
 The system is a 6-stage pipeline orchestrated in a Cloudflare Queue consumer. Processing is fully asynchronous: files are uploaded directly to R2, then a queue message triggers the pipeline. Results are persisted to D1 and exposed via REST endpoints for the frontend.
@@ -117,7 +117,7 @@ Build order: `shared` → `ai`, `ui` → `web`, `worker` (enforced by Turborepo 
 ### Installation
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/AhmadHasanM/smart-document-reader/tree/main
 cd smart-document-reader
 
 # Install all dependencies
@@ -332,10 +332,10 @@ When Gemini is unavailable (no API key, quota exceeded, timeout, parse failure),
 
 **Document assumptions**
 - Documents are receipts, invoices, or financial records in JPEG, PNG, TIFF, WebP, or PDF format
-- Single files may contain multiple receipts; they will be stacked sequentially in the same image/page
+- Single files may contain multiple receipts;
 - PDFs are text-based or contain embedded images (the system does not render PDF pages to images)
 - Indonesian retail receipts (struk) follow common conventions: `Rp` currency, `Qty`/`Jml` for quantity, `Nama Barang` for item names
-- Documents are primarily horizontal (no guaranteed rotation correction)
+- Documents can be horizontal or rotation
 - Maximum 50 MB per file; larger files must be split before upload
 
 **Environment assumptions**
