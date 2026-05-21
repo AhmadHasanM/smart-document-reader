@@ -1,0 +1,31 @@
+{
+  "name": "smart-document-reader",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AI-powered SaaS for extracting structured data from receipts, invoices, and financial documents",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "test": "turbo test",
+    "clean": "turbo clean",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json}\"",
+    "typecheck": "turbo typecheck",
+    "db:generate": "cd packages/shared && drizzle-kit generate",
+    "db:migrate": "cd apps/worker && wrangler d1 migrations apply smart-document-reader --remote",
+    "db:migrate:local": "cd apps/worker && wrangler d1 migrations apply smart-document-reader --local"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.1.0",
+  "devDependencies": {
+    "@turbo/gen": "^2.0.0",
+    "pnpm": "^9.1.0",
+    "prettier": "^3.3.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.5.0",
+    "wrangler": "^3.114.17"
+  }
+}

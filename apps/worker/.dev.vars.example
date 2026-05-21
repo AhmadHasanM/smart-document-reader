@@ -1,0 +1,7 @@
+# ─── Worker Local Dev Secrets ─────────────────────────
+# Wrangler loads .dev.vars automatically during `wrangler dev`.
+# These override [vars] in wrangler.toml.
+# For production, set these via `wrangler secret put`.
+
+GEMINI_OCR_API_KEY=
+GEMINI_EXTRACTION_API_KEY=

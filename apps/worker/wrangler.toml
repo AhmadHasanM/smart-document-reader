@@ -1,0 +1,33 @@
+name = "smart-document-reader"
+main = "src/index.ts"
+compatibility_date = "2024-07-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ─── D1 Database ───────────────────────────────────────
+[[d1_databases]]
+binding = "DB"
+database_name = "smart-doc-db"
+database_id = "e675dfcb-bfc4-4eab-ab40-481393f060c9"
+
+# ─── R2 Bucket ─────────────────────────────────────────
+[[r2_buckets]]
+binding = "DOCUMENTS"
+bucket_name = "smart-document-reader"
+
+# ─── Queue ────────────────────────────────────────────
+[[queues.producers]]
+binding = "DOCUMENT_QUEUE"
+queue = "document-processing"
+
+# ─── Environment ──────────────────────────────────────
+# AI provider secrets are NOT listed here.
+# Local dev:   set in .dev.vars (auto-loaded by wrangler, overrides [vars])
+# Production:  set via `wrangler secret put GEMINI_OCR_API_KEY` and `wrangler secret put GEMINI_EXTRACTION_API_KEY` (takes precedence over [vars])
+# Having them in [vars] with empty values can shadow the real values.
+
+# ─── Environment ──────────────────────────────────────
+[env.production]
+name = "smart-document-reader-prod"
+
+[env.staging]
+name = "smart-document-reader-staging"

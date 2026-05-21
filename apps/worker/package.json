@@ -1,0 +1,29 @@
+{
+  "name": "@smart-doc/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "build": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"No tests configured\" && exit 0",
+    "clean": "rm -rf dist .wrangler"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "^0.3.0",
+    "@smart-doc/ai": "workspace:*",
+    "@smart-doc/shared": "workspace:*",
+    "drizzle-orm": "^0.33.0",
+    "hono": "^4.5.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.202407.0",
+    "drizzle-kit": "^0.24.0",
+    "typescript": "^5.5.0",
+    "wrangler": "^3.65.0"
+  }
+}
